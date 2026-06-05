@@ -1,4 +1,14 @@
-# AWS Modern Data Lakehouse con Terraform, Glue, Athena y Arquitectura Medallion
+# AWS Modern Data Lakehouse Platform con Terraform, Glue, Athena y Arquitectura Medallion
+
+<p align="center">
+  <img
+    src="docs/architecture/aws-modern-data-lakehouse.png"
+    width="850"
+    alt="AWS Modern Data Lakehouse Platform"
+  >
+</p>
+
+<p align="center">
 
 ![AWS](https://img.shields.io/badge/AWS-Cloud-orange?logo=amazonaws)
 ![Terraform](https://img.shields.io/badge/Terraform-IaC-purple?logo=terraform)
@@ -11,29 +21,88 @@
 ![Great Expectations](https://img.shields.io/badge/Great_Expectations-Data_Quality-success)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
+</p>
+
 ---
 
 # Resumen Ejecutivo
 
-Proyecto de Ingeniería de Datos en AWS que implementa una arquitectura **Modern Data Lakehouse** utilizando el patrón **Medallion Architecture (Bronze, Silver y Gold)**.
+Proyecto de Ingeniería de Datos desarrollado sobre AWS que implementa una arquitectura **Modern Data Lakehouse** basada en el patrón **Medallion Architecture (Bronze, Silver y Gold)**.
 
-La solución integra procesamiento distribuido con **PySpark**, automatización de infraestructura mediante **Terraform**, validación de calidad de datos con **Great Expectations**, análisis mediante **Amazon Athena**, pruebas automatizadas con **Pytest** y automatización CI/CD con **GitHub Actions**.
+La plataforma integra procesamiento distribuido mediante **PySpark**, automatización de infraestructura con **Terraform**, calidad de datos mediante **Great Expectations**, analítica serverless utilizando **Amazon Athena** y automatización CI/CD mediante **GitHub Actions**.
 
-Este proyecto fue desarrollado siguiendo prácticas utilizadas en entornos empresariales para demostrar capacidades de:
+El objetivo principal es demostrar la construcción de una plataforma de datos moderna siguiendo estándares empresariales utilizados por equipos de Data Engineering para procesamiento, gobierno, calidad y consumo analítico de datos.
 
-- Ingeniería de Datos en AWS
-- Data Lakehouse Architecture
-- Infrastructure as Code (IaC)
-- Data Quality Engineering
+---
+
+# KPIs del Proyecto
+
+| Indicador | Resultado |
+|------------|------------|
+| Servicios AWS Utilizados | 5 |
+| Capas Medallion | 3 |
+| Datasets Procesados | 3 |
+| Pipelines ETL | 3 |
+| Framework de Calidad | Great Expectations |
+| Infraestructura como Código | Terraform |
+| Motor de Procesamiento | PySpark |
+| Query Engine | Amazon Athena |
+| Workflows CI/CD | 2 |
+| Estado de Validaciones | 100% Exitoso |
+
+---
+
+# Valor de Negocio
+
+La solución permite:
+
+- Centralizar información empresarial en una única fuente de verdad.
+- Reducir tiempos de análisis mediante datasets optimizados para consumo analítico.
+- Garantizar calidad y consistencia de los datos mediante validaciones automáticas.
+- Automatizar despliegues utilizando Infrastructure as Code.
+- Facilitar consultas analíticas sin necesidad de aprovisionar infraestructura.
+- Separar almacenamiento, procesamiento y consumo siguiendo buenas prácticas de Data Lakehouse.
+
+---
+
+# Competencias Demostradas
+
+## Ingeniería de Datos
+
+- Diseño de Data Lakehouse
 - ETL Development
-- Testing & Validation
-- CI/CD para proyectos de datos
+- Data Modeling
+- Data Transformation
+- Data Quality Engineering
+- Data Governance
+
+## Cloud Engineering
+
+- Amazon S3
+- AWS Glue
+- AWS Glue Catalog
+- Amazon Athena
+- IAM
+
+## DevOps para Datos
+
+- Terraform
+- GitHub Actions
+- Testing Automatizado
+- CI/CD para Pipelines
+
+## Analytics Engineering
+
+- SQL Analytics
+- KPI Development
+- Business Metrics
+- Reporting Layer Design
 
 ---
 
 # Resultados Alcanzados
 
-## Indicadores del Proyecto
+## Indicadores Técnicos
 
 | Métrica | Resultado |
 |----------|------------|
@@ -53,7 +122,7 @@ Este proyecto fue desarrollado siguiendo prácticas utilizadas en entornos empre
 
 ## Arquitectura Medallion
 
-<p align="left">
+<p align="center">
   <img
     src="docs/architecture/medallion-architecture.png"
     width="700"
@@ -61,33 +130,28 @@ Este proyecto fue desarrollado siguiendo prácticas utilizadas en entornos empre
   >
 </p>
 
-La arquitectura sigue el patrón Medallion:
+La plataforma implementa una arquitectura Medallion compuesta por tres capas especializadas.
 
 ### Bronze Layer
 
-Almacena los datos crudos provenientes de las fuentes originales.
+Almacena datos crudos provenientes de las fuentes de origen.
 
 ### Silver Layer
 
-Realiza procesos de:
-
-- Limpieza
-- Normalización
-- Estandarización
-- Transformación
+Aplica reglas de negocio, limpieza, validaciones y transformaciones.
 
 ### Gold Layer
 
-Genera datasets analíticos listos para consumo por negocio.
+Genera datasets optimizados para reporting y consumo analítico.
 
 ---
 
-## Arquitectura AWS.
+## Arquitectura AWS
 
-<p align="left">
+<p align="center">
   <img
     src="docs/architecture/aws-modern-data-lakehouse.png"
-    width="950"
+    width="800"
     alt="AWS Modern Data Lakehouse"
   >
 </p>
@@ -101,51 +165,131 @@ Genera datasets analíticos listos para consumo por negocio.
 - IAM
 - Terraform
 
+### Flujo de Procesamiento
+
+1. Ingesta de datos hacia Bronze Layer.
+2. Transformación y limpieza en Silver Layer.
+3. Generación de métricas empresariales en Gold Layer.
+4. Catalogación automática mediante Glue Catalog.
+5. Explotación analítica mediante Amazon Athena.
+
 ---
 
 # Infraestructura Terraform
 
-<p align="left">
+<p align="center">
   <img
     src="docs/architecture/terraform-infrastructure.png"
-    width="350"
+    width="450"
     alt="Terraform Infrastructure"
   >
 </p>
 
+Toda la infraestructura es desplegada mediante Infrastructure as Code utilizando Terraform.
 
-Toda la infraestructura es desplegada mediante Terraform.
+Los recursos incluyen:
+
+- Amazon S3
+- AWS Glue
+- Glue Catalog
+- Amazon Athena
+- IAM Roles
+- IAM Policies
 
 ---
 
 # Stack Tecnológico
 
 | Categoría | Tecnología |
-|------------|-------------|
+|------------|------------|
 | Cloud Platform | AWS |
-| Lenguaje | Python 3.12 |
-| Procesamiento | PySpark |
-| ETL | AWS Glue |
 | Storage | Amazon S3 |
-| Metadata Catalog | AWS Glue Catalog |
-| Query Engine | Amazon Athena |
+| ETL | AWS Glue |
+| Procesamiento | PySpark |
+| Metadata | AWS Glue Catalog |
+| Analytics | Amazon Athena |
 | Infrastructure as Code | Terraform |
 | Data Quality | Great Expectations |
 | Testing | Pytest |
 | CI/CD | GitHub Actions |
+| Lenguaje | Python 3.12 |
 
 ---
 
-# Servicios AWS Utilizados
+# Servicios AWS Implementados
 
-| Servicio | Propósito |
-|------------|-------------|
-| Amazon S3 | Data Lake Storage |
-| AWS Glue | Procesamiento ETL |
-| Glue Catalog | Catálogo de Metadatos |
-| Amazon Athena | Consultas SQL |
-| AWS IAM | Seguridad y Accesos |
-| Terraform | Aprovisionamiento de Infraestructura |
+## Amazon S3
+
+Utilizado como Data Lake central para almacenar datasets en las capas:
+
+- Bronze
+- Silver
+- Gold
+
+Beneficios:
+
+- Escalabilidad ilimitada
+- Alta disponibilidad
+- Bajo costo de almacenamiento
+- Integración nativa con Glue y Athena
+
+---
+
+## AWS Glue
+
+Responsable del procesamiento ETL.
+
+Funciones implementadas:
+
+- Ingesta Bronze
+- Transformaciones Silver
+- Agregaciones Gold
+- Catalogación automática
+
+Jobs desarrollados:
+
+- bronze_ingestion.py
+- silver_transformation.py
+- gold_aggregation.py
+
+---
+
+## AWS Glue Data Catalog
+
+Repositorio centralizado de metadatos.
+
+Permite:
+
+- Descubrimiento automático de datasets
+- Integración con Athena
+- Gobierno de datos
+- Gestión de esquemas
+
+---
+
+## Amazon Athena
+
+Motor serverless utilizado para consultas SQL sobre datasets almacenados en S3.
+
+Beneficios:
+
+- Sin infraestructura
+- Pago por consulta
+- Integración nativa con Glue Catalog
+- Consultas sobre archivos Parquet
+
+---
+
+## IAM
+
+Gestión de permisos y acceso a recursos AWS.
+
+Se implementaron:
+
+- Roles de Glue
+- Políticas de acceso S3
+- Permisos Athena
+- Acceso a Glue Catalog
 
 ---
 
@@ -153,110 +297,162 @@ Toda la infraestructura es desplegada mediante Terraform.
 
 ## Bronze Layer
 
-Zona de ingestión de datos crudos.
+Contiene datos crudos provenientes de los sistemas origen.
 
 ### Datasets
 
-- Customers
-- Orders
-- Products
+- customers.csv
+- products.csv
+- orders.csv
 
-Ubicación:
+### Objetivo
 
-```text
-data_lake/bronze/
-```
+Preservar la información original sin modificaciones.
 
 ---
 
 ## Silver Layer
 
-Zona de transformación y limpieza.
+Contiene datos procesados y normalizados.
 
 ### Procesos Aplicados
 
-- Conversión de tipos
 - Limpieza de registros
-- Validación de datos
-- Estandarización
+- Validación de tipos de datos
+- Estandarización de formatos
+- Eliminación de inconsistencias
+- Aplicación de reglas de negocio
 
-Ubicación:
+### Resultado
 
-```text
-data_lake/silver/
-```
+Datos confiables para consumo interno.
 
 ---
 
 ## Gold Layer
 
-Zona analítica para consumo empresarial.
+Contiene datasets agregados orientados a negocio.
 
-### Datasets Generados
-
-#### Gold Customer Metrics
-
-Métricas de segmentación de clientes.
-
-#### Gold Product Metrics
-
-Métricas de productos e inventario.
+### Métricas Generadas
 
 #### Gold Sales Metrics
 
-Métricas de ventas y facturación.
+- Total Revenue
+- Total Orders
+- Average Ticket
 
-Ubicación:
+#### Gold Customer Metrics
+
+- Total Customers
+- Customer Segmentation
+
+#### Gold Product Metrics
+
+- Product Count
+- Average Price
+- Total Stock
+
+### Objetivo
+
+Optimizar el consumo analítico y reporting.
+
+---
+
+# Organización del Proyecto
 
 ```text
-data_lake/gold/
+aws-modern-data-lakehouse-plataform
+│
+├── athena/
+├── config/
+├── data_lake/
+│   ├── bronze/
+│   ├── silver/
+│   └── gold/
+│
+├── data_quality/
+├── datasets/
+├── docs/
+│   ├── architecture/
+│   ├── evidence/
+│   └── screenshots/
+│
+├── glue_jobs/
+├── scripts/
+├── terraform/
+├── tests/
+├── README.md
+└── requirements.txt
 ```
 
----
+### Principios Aplicados
 
-# Resultados Analíticos
-
-La capa Gold genera métricas listas para análisis y reporting.
-
-## Métricas Disponibles
-
-### Ventas
-
-- Revenue por Ciudad
-- Total de Órdenes
-- Ticket Promedio
-- Revenue Total
-
-### Clientes
-
-- Segmentación de Clientes
-- Distribución de Clientes
-
-### Productos
-
-- Categorías
-- Precio Promedio
-- Inventario
+- Separación de responsabilidades
+- Modularidad
+- Escalabilidad
+- Mantenibilidad
+- Reutilización
 
 ---
 
-## Evidencia de Resultados
+# Procesamiento ETL
 
-![Gold Metrics](docs/screenshots/04-gold-metrics.png)
+## Ingesta Bronze
+
+### Objetivo
+
+Cargar datasets iniciales al Data Lake.
+
+### Actividades
+
+- Lectura de CSV
+- Aplicación de esquemas
+- Conversión a Parquet
+- Persistencia en S3
+
+---
+
+## Transformación Silver
+
+### Objetivo
+
+Garantizar calidad y consistencia.
+
+### Actividades
+
+- Limpieza de datos
+- Validaciones
+- Normalización
+- Enriquecimiento
+
+---
+
+## Agregación Gold
+
+### Objetivo
+
+Generar métricas de negocio.
+
+### Actividades
+
+- Agrupaciones
+- KPIs
+- Indicadores comerciales
+- Datasets analíticos
 
 ---
 
 # Calidad de Datos
 
-La calidad de datos es validada mediante Great Expectations.
+La plataforma incorpora validaciones automáticas mediante Great Expectations.
 
 ## Validaciones Implementadas
 
 ### Customers
 
-- IDs obligatorios
-- Emails válidos
-- Campos requeridos
+- Valores nulos
+- Duplicados
+- Integridad de columnas
 
 ### Products
 
@@ -266,227 +462,424 @@ La calidad de datos es validada mediante Great Expectations.
 
 ### Orders
 
-- Montos positivos
-- Relaciones válidas
-- Integridad de datos
+- Integridad referencial
+- Montos válidos
+- Fechas consistentes
 
 ---
 
-## Evidencia de Calidad
+## Ejecución de Calidad
 
-![Data Quality](docs/screenshots/03-data-quality.png)
+```bash
+python -m data_quality.run_validations
+```
+
+Resultado esperado:
+
+```text
+CUSTOMERS
+SUCCESS: True
+
+PRODUCTS
+SUCCESS: True
+
+ORDERS
+SUCCESS: True
+```
+
+---
+
+# Resultados Analíticos
+
+## Gold Sales Metrics
+
+Genera indicadores comerciales consolidados.
+
+### Métricas
+
+- Total Revenue
+- Total Orders
+- Average Ticket
+
+---
+
+## Gold Customer Metrics
+
+Genera indicadores de clientes.
+
+### Métricas
+
+- Total Customers
+- Customer Segmentation
+
+---
+
+## Gold Product Metrics
+
+Genera indicadores de inventario.
+
+### Métricas
+
+- Product Count
+- Average Price
+- Total Stock
+
+---
+
+## Vista de Resultados
+
+<p align="center">
+  <img
+    src="docs/screenshots/04-gold-metrics.png"
+    width="800"
+    alt="Gold Metrics"
+  >
+</p>
+
+Los datasets Gold representan la capa final de consumo utilizada para análisis empresarial y toma de decisiones.
 
 ---
 
 # Testing Automatizado
 
-El proyecto incorpora una estrategia de pruebas para cada capa del Data Lake.
+La plataforma incorpora pruebas automatizadas mediante Pytest para garantizar la calidad y estabilidad de los pipelines de datos.
 
-## Cobertura de Validaciones
+## Cobertura de Pruebas
 
-### Bronze
+### Bronze Layer
 
-- Existencia de datasets
-- Disponibilidad de datos
+Verificación de:
 
-### Silver
+- Existencia de datasets de entrada.
+- Disponibilidad de archivos fuente.
+- Integridad de datos iniciales.
 
-- Transformaciones
-- Reglas de calidad
-- Validaciones de negocio
+### Silver Layer
 
-### Gold
+Validación de:
 
-- Agregaciones
-- KPIs
-- Métricas empresariales
+- Existencia de datasets transformados.
+- Persistencia correcta de resultados.
+- Estructura esperada de directorios.
+
+### Gold Layer
+
+Validación de:
+
+- Existencia de datasets analíticos.
+- Presencia de columnas requeridas.
+- Calidad de métricas generadas.
+- Consistencia de agregaciones.
 
 ### Data Quality
 
-- Great Expectations
-- Integridad de datos
+Validación de:
+
+- Reglas de negocio.
+- Calidad de datos.
+- Integridad de registros.
+- Restricciones funcionales.
 
 ---
 
-## Resultados de Testing
+## Ejecución de Pruebas
 
-### Métricas
+```bash
+pytest -v
+```
 
-- 40 pruebas automatizadas
-- 100% exitosas
+Resultado esperado:
 
-![Pytest Results](docs/screenshots/02-pytest-results.png)
+```text
+=========================================
+TEST SESSION STARTS
+=========================================
 
----
+PASSED tests/test_bronze.py
+PASSED tests/test_silver.py
+PASSED tests/test_gold.py
+PASSED tests/test_data_quality.py
 
-# Infraestructura como Código
-
-La infraestructura es gestionada completamente mediante Terraform.
-
-## Recursos Provisionados
-
-### Storage
-
-- Amazon S3 Data Lake
-
-### ETL
-
-- AWS Glue Jobs
-
-### Metadata
-
-- AWS Glue Catalog
-
-### Analytics
-
-- Amazon Athena
-
-### Security
-
-- IAM Roles
-- IAM Policies
+=========================================
+ALL TESTS PASSED
+=========================================
+```
 
 ---
 
-## Características de Seguridad
+## Evidencia de Ejecución
 
-### S3 Versioning
+<p align="center">
+  <img
+    src="docs/screenshots/02-pytest-results.png"
+    width="850"
+    alt="Pytest Results"
+  >
+</p>
 
-Versionado habilitado.
+---
 
-### S3 Encryption
+# Infrastructure as Code (Terraform)
 
-Cifrado habilitado.
+Toda la infraestructura cloud se encuentra definida mediante Terraform.
 
-### Resource Tagging
+## Beneficios
 
-Etiquetado de recursos.
+- Infraestructura reproducible.
+- Control de versiones.
+- Automatización de despliegues.
+- Eliminación de configuraciones manuales.
+- Escalabilidad.
 
-### Least Privilege
+---
 
-Políticas IAM siguiendo principio de mínimo privilegio.
+## Recursos Gestionados
+
+### Amazon S3
+
+- Data Lake Bucket
+- Bronze Layer
+- Silver Layer
+- Gold Layer
+
+### AWS Glue
+
+- Glue Database
+- Glue Crawlers
+- Glue Jobs
+
+### Athena
+
+- Athena Database
+- Query Results Bucket
+
+### IAM
+
+- Roles
+- Policies
+- Access Management
+
+---
+
+## Validación Terraform
+
+```bash
+terraform init
+
+terraform validate
+```
+
+Resultado esperado:
+
+```text
+Success! The configuration is valid.
+```
 
 ---
 
 ## Evidencia Terraform
 
-![Terraform Validation](docs/screenshots/01-terraform-validation.png)
+<p align="center">
+  <img
+    src="docs/screenshots/01-terraform-validation.png"
+    width="750"
+    alt="Terraform Validation"
+  >
+</p>
 
 ---
 
-# Athena Analytics
+# Consultas Analíticas con Athena
 
-La solución incorpora una capa analítica utilizando Amazon Athena.
-
-## Scripts Incluidos
-
-### Creación de Tablas
-
-```text
-athena/create_tables.sql
-```
-
-### Consultas de Negocio
-
-```text
-athena/business_queries.sql
-```
-
----
+La plataforma incorpora consultas SQL orientadas al análisis empresarial.
 
 ## Casos de Uso
 
-### Revenue Analysis
+### Ventas por Ciudad
 
-Análisis de ingresos.
+Permite identificar:
 
-### Customer Analytics
-
-Análisis de clientes.
-
-### Product Analytics
-
-Análisis de productos.
-
-### KPI Reporting
-
-Reportes ejecutivos.
+- Ciudades con mayor facturación.
+- Volumen de pedidos.
+- Ticket promedio.
 
 ---
 
-# CI/CD
+### Rendimiento Comercial
 
-El proyecto incorpora automatización mediante GitHub Actions.
+Permite analizar:
+
+- Revenue.
+- Orders.
+- Tendencias de compra.
+- Distribución geográfica.
+
+---
+
+### Inventario
+
+Permite monitorear:
+
+- Stock disponible.
+- Categorías.
+- Valor de inventario.
+
+---
+
+## Ejemplo de Consulta
+
+```sql
+SELECT
+    city,
+    total_orders,
+    total_revenue,
+    avg_ticket
+FROM gold_sales_metrics
+ORDER BY total_revenue DESC;
+```
+
+---
+
+# CI/CD con GitHub Actions
+
+La plataforma incorpora automatización mediante GitHub Actions.
+
+## Workflow de Testing
+
+Ejecuta automáticamente:
+
+- Instalación de dependencias.
+- Validaciones.
+- Ejecución de pruebas.
+
+---
 
 ## Workflow Terraform
 
-```text
-.github/workflows/terraform.yml
-```
-
-Validaciones ejecutadas:
+Ejecuta automáticamente:
 
 - Terraform Format
-- Terraform Init
 - Terraform Validate
+- Validaciones de infraestructura
 
 ---
 
-## Workflow Testing
+## Beneficios
 
-```text
-.github/workflows/tests.yml
-```
-
-Validaciones ejecutadas:
-
-- Instalación de dependencias
-- Ejecución de pruebas
-- Verificación continua
+- Automatización.
+- Calidad continua.
+- Integración continua.
+- Validación temprana de errores.
 
 ---
 
-# Automatización de Evidencias
+# Evidencias del Proyecto
 
-La documentación técnica se genera automáticamente.
+La documentación incluye evidencia completa de ejecución.
 
-## Generar Evidencias
-
-```bash
-./scripts/generate_evidence.sh
-```
-
-Genera:
+## Estructura del Proyecto
 
 ```text
-docs/evidence/
-├── bronze-layer.txt
-├── silver-layer.txt
-├── gold-layer.txt
-├── project-structure.txt
-├── terraform-validation.txt
-├── pytest-results.txt
-├── data-quality.txt
-└── gold-metrics.txt
+aws-modern-data-lakehouse-plataform
+│
+├── athena/
+│   ├── create_tables.sql
+│   └── business_queries.sql
+│
+├── config/
+│   └── settings.py
+│
+├── data_lake/
+│   ├── bronze/
+│   ├── silver/
+│   └── gold/
+│
+├── data_quality/
+│   ├── customer_expectations.py
+│   ├── order_expectations.py
+│   ├── product_expectations.py
+│   └── run_validations.py
+│
+├── datasets/
+│   └── raw/
+│
+├── docs/
+│   ├── architecture/
+│   ├── evidence/
+│   └── screenshots/
+│
+├── glue_jobs/
+│   ├── bronze_ingestion.py
+│   ├── silver_transformation.py
+│   └── gold_aggregation.py
+│
+├── scripts/
+│   ├── generate_data.py
+│   ├── generate_evidence.sh
+│   └── validate_project.sh
+│
+├── terraform/
+│   ├── s3.tf
+│   ├── glue.tf
+│   ├── athena.tf
+│   └── iam.tf
+│
+├── tests/
+│
+├── README.md
+├── requirements.txt
+└── LICENSE
 ```
+
+La estructura sigue principios de modularidad, separación de responsabilidades y mantenibilidad, facilitando la evolución de la plataforma y la incorporación de nuevos pipelines de datos.
 
 ---
 
-## Generar Capturas
+## Validación Terraform
 
-```bash
-./scripts/generate_screenshots.sh
-```
+<p align="center">
+  <img
+    src="docs/screenshots/01-terraform-validation.png"
+    width="750"
+    alt="Terraform Validation"
+  >
+</p>
 
-Genera:
+---
 
-```text
-docs/screenshots/
-├── 01-terraform-validation.png
-├── 02-pytest-results.png
-├── 03-data-quality.png
-└── 04-gold-metrics.png
-```
+## Resultados Pytest
+
+<p align="center">
+  <img
+    src="docs/screenshots/02-pytest-results.png"
+    width="850"
+    alt="Pytest Results"
+  >
+</p>
+
+---
+
+## Calidad de Datos
+
+<p align="center">
+  <img
+    src="docs/screenshots/03-data-quality.png"
+    width="750"
+    alt="Data Quality"
+  >
+</p>
+
+---
+
+## Métricas Gold
+
+<p align="center">
+  <img
+    src="docs/screenshots/04-gold-metrics.png"
+    width="850"
+    alt="Gold Metrics"
+  >
+</p>
 
 ---
 
@@ -495,9 +888,9 @@ docs/screenshots/
 ## Clonar Repositorio
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Data-Engineer-FJ/aws-modern-data-lakehouse-plataform.git
 
-cd aws-modern-data-lakehouse
+cd aws-modern-data-lakehouse-plataform
 ```
 
 ---
@@ -520,7 +913,7 @@ pip install -r requirements.txt
 
 ---
 
-## Generar Datos
+## Generar Datasets
 
 ```bash
 python scripts/generate_data.py
@@ -528,29 +921,7 @@ python scripts/generate_data.py
 
 ---
 
-## Ejecutar ETL
-
-### Bronze
-
-```bash
-python glue_jobs/bronze_ingestion.py
-```
-
-### Silver
-
-```bash
-python glue_jobs/silver_transformation.py
-```
-
-### Gold
-
-```bash
-python glue_jobs/gold_aggregation.py
-```
-
----
-
-## Ejecutar Calidad de Datos
+## Ejecutar Validaciones
 
 ```bash
 python -m data_quality.run_validations
@@ -558,102 +929,100 @@ python -m data_quality.run_validations
 
 ---
 
-## Ejecutar Tests
+## Ejecutar Pruebas
 
 ```bash
 pytest -v
 ```
 
-### Coverage
+---
+
+## Generar Evidencias
 
 ```bash
-pytest --cov=. --cov-report=term
+chmod +x scripts/generate_evidence.sh
+
+./scripts/generate_evidence.sh
 ```
 
 ---
 
-## Validar Terraform
+# Roadmap
 
-```bash
-cd terraform
+## Fase Actual
 
-terraform init
-
-terraform validate
-```
-
----
-
-# Estructura del Proyecto
-
-```text
-aws-modern-data-lakehouse
-│
-├── athena/
-├── config/
-├── data_lake/
-│   ├── bronze/
-│   ├── silver/
-│   └── gold/
-│
-├── data_quality/
-│
-├── datasets/
-│
-├── docs/
-│   ├── architecture/
-│   ├── evidence/
-│   └── screenshots/
-│
-├── glue_jobs/
-│
-├── scripts/
-│
-├── terraform/
-│
-├── tests/
-│
-├── requirements.txt
-└── README.md
-```
+- AWS Glue
+- Amazon Athena
+- Terraform
+- PySpark
+- Data Quality
+- GitHub Actions
 
 ---
 
-# Próximas Mejoras
+## Próximas Mejoras
 
-## Roadmap
+### AWS Lambda
 
-- [ ] Dashboards con Amazon QuickSight
-- [ ] Apache Iceberg
-- [ ] Glue Workflows
-- [ ] Procesamiento Incremental
-- [ ] AWS CloudWatch Monitoring
-- [ ] Data Lineage
-- [ ] Cost Optimization Dashboard
+Automatización basada en eventos.
+
+### AWS EventBridge
+
+Orquestación serverless.
+
+### AWS Lake Formation
+
+Gobierno avanzado de datos.
+
+### Amazon QuickSight
+
+Visualización empresarial.
+
+### Apache Iceberg
+
+Tablas transaccionales para Lakehouse.
+
+### Apache Airflow
+
+Orquestación avanzada de pipelines.
 
 ---
 
-# Logros Técnicos
+# Competencias Técnicas Demostradas
 
-✅ Arquitectura Modern Data Lakehouse
+## Cloud
 
-✅ Arquitectura Medallion
+- AWS
+- Amazon S3
+- AWS Glue
+- Athena
+- IAM
 
-✅ AWS Glue ETL
+## Data Engineering
 
-✅ Amazon Athena Analytics
+- ETL Development
+- PySpark
+- Data Modeling
+- Data Lakehouse
+- Medallion Architecture
 
-✅ Terraform Infrastructure as Code
+## Data Quality
 
-✅ Data Quality Framework
+- Great Expectations
+- Testing
+- Data Validation
 
-✅ 40 Pruebas Automatizadas
+## DevOps
 
-✅ GitHub Actions CI/CD
+- Terraform
+- GitHub Actions
+- CI/CD
 
-✅ Automatización de Evidencias
+## Analytics
 
-✅ Documentación Técnica Completa
+- SQL
+- KPI Design
+- Business Metrics
 
 ---
 
@@ -661,12 +1030,42 @@ aws-modern-data-lakehouse
 
 ## Fredy Johel Peña Alvarez
 
-**Data Engineer | AWS | PySpark | Terraform | Analytics Engineering**
+Data Engineer especializado en:
 
-Proyecto desarrollado como parte de mi portafolio profesional de Ingeniería de Datos en AWS.
+- AWS Data Engineering
+- PySpark
+- Data Lakehouse
+- Terraform
+- Cloud Analytics
+
+GitHub:
+
+https://github.com/Data-Engineer-FJ
+
+LinkedIn:
+
+https://www.linkedin.com
 
 ---
 
 # Licencia
 
-MIT License
+Este proyecto se distribuye bajo licencia MIT.
+
+Consulte el archivo LICENSE para más información.
+
+---
+
+# Objetivo del Portafolio
+
+Este proyecto fue desarrollado como evidencia práctica de competencias en Ingeniería de Datos Cloud y está orientado a posiciones como:
+
+- Data Engineer
+- AWS Data Engineer
+- Cloud Data Engineer
+- Analytics Engineer
+- Data Platform Engineer
+
+Demuestra habilidades reales de diseño, construcción, automatización y gobierno de plataformas modernas de datos sobre AWS.
+
+⭐ Si este proyecto te resulta interesante, considera darle una estrella en GitHub.
