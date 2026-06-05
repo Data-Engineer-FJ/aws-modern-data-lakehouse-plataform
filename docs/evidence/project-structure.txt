@@ -1,0 +1,108 @@
+.
+├── athena
+│   ├── business_queries.sql
+│   └── create_tables.sql
+├── config
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-312.pyc
+│   │   └── settings.cpython-312.pyc
+│   └── settings.py
+├── data_lake
+│   ├── bronze
+│   │   ├── customers
+│   │   ├── orders
+│   │   └── products
+│   ├── gold
+│   │   ├── gold_customer_metrics
+│   │   ├── gold_product_metrics
+│   │   └── gold_sales_metrics
+│   └── silver
+│       ├── customers
+│       ├── orders
+│       └── products
+├── data_quality
+│   ├── customer_expectations.py
+│   ├── __init__.py
+│   ├── order_expectations.py
+│   ├── product_expectations.py
+│   ├── __pycache__
+│   │   ├── customer_expectations.cpython-312.pyc
+│   │   ├── __init__.cpython-312.pyc
+│   │   ├── order_expectations.cpython-312.pyc
+│   │   ├── product_expectations.cpython-312.pyc
+│   │   └── run_validations.cpython-312.pyc
+│   └── run_validations.py
+├── datasets
+│   ├── raw
+│   │   ├── customers.csv
+│   │   ├── orders.csv
+│   │   └── products.csv
+│   └── samples
+├── docs
+│   ├── architecture
+│   │   ├── aws-modern-data-lakehouse.png
+│   │   ├── medallion-architecture.png
+│   │   └── terraform-infrastructure.png
+│   ├── diagrams
+│   │   ├── aws_architecture.py
+│   │   ├── medallion_architecture.py
+│   │   └── terraform_architecture.py
+│   ├── evidence
+│   │   ├── bronze-layer.txt
+│   │   ├── data-quality.txt
+│   │   ├── gold-layer.txt
+│   │   ├── gold-metrics.txt
+│   │   ├── project-structure.txt
+│   │   ├── pytest-results.txt
+│   │   ├── silver-layer.txt
+│   │   └── terraform-validation.txt
+│   └── screenshots
+├── glue_jobs
+│   ├── bronze_ingestion.py
+│   ├── gold_aggregation.py
+│   ├── __init__.py
+│   ├── schemas
+│   │   ├── customer_schema.py
+│   │   ├── __init__.py
+│   │   ├── order_schema.py
+│   │   └── product_schema.py
+│   └── silver_transformation.py
+├── LICENSE
+├── logs
+├── README.md
+├── requirements.txt
+├── scripts
+│   ├── create_project.py
+│   ├── generate_data.py
+│   ├── generate_evidence.sh
+│   ├── generate_screenshots.sh
+│   └── validate_project.sh
+├── terraform
+│   ├── athena.tf
+│   ├── catalog.tf
+│   ├── env
+│   │   └── dev.tfvars
+│   ├── glue.tf
+│   ├── iam.tf
+│   ├── outputs.tf
+│   ├── providers.tf
+│   ├── s3.tf
+│   ├── variables.tf
+│   └── versions.tf
+└── tests
+    ├── conftest.py
+    ├── __init__.py
+    ├── __pycache__
+    │   ├── conftest.cpython-312-pytest-8.2.2.pyc
+    │   ├── __init__.cpython-312.pyc
+    │   ├── test_bronze.cpython-312-pytest-8.2.2.pyc
+    │   ├── test_data_quality.cpython-312-pytest-8.2.2.pyc
+    │   ├── test_gold.cpython-312-pytest-8.2.2.pyc
+    │   └── test_silver.cpython-312-pytest-8.2.2.pyc
+    ├── test_bronze.py
+    ├── test_data_quality.py
+    ├── test_gold.py
+    └── test_silver.py
+
+35 directories, 71 files

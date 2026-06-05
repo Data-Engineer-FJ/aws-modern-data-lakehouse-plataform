@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.10, pytest-8.2.2, pluggy-1.6.0 -- /home/fredy/DATA_ENGINEER_PROJECTS/PROD/aws-modern-data-lakehouse/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/fredy/DATA_ENGINEER_PROJECTS/PROD/aws-modern-data-lakehouse
+plugins: anyio-4.13.0, cov-5.0.0, Faker-25.8.0
+collecting ... collected 17 items
+
+tests/test_bronze.py::test_customers_file_exists PASSED                  [  5%]
+tests/test_bronze.py::test_orders_file_exists PASSED                     [ 11%]
+tests/test_bronze.py::test_products_file_exists PASSED                   [ 17%]
+tests/test_data_quality.py::test_gold_sales_has_rows PASSED              [ 23%]
+tests/test_data_quality.py::test_gold_sales_expected_columns PASSED      [ 29%]
+tests/test_data_quality.py::test_gold_sales_positive_metrics PASSED      [ 35%]
+tests/test_data_quality.py::test_gold_customers_has_rows PASSED          [ 41%]
+tests/test_data_quality.py::test_gold_customers_expected_columns PASSED  [ 47%]
+tests/test_data_quality.py::test_gold_products_has_rows PASSED           [ 52%]
+tests/test_data_quality.py::test_gold_products_expected_columns PASSED   [ 58%]
+tests/test_data_quality.py::test_gold_products_positive_price PASSED     [ 64%]
+tests/test_gold.py::test_gold_customer_metrics_exists PASSED             [ 70%]
+tests/test_gold.py::test_gold_product_metrics_exists PASSED              [ 76%]
+tests/test_gold.py::test_gold_sales_metrics_exists PASSED                [ 82%]
+tests/test_silver.py::test_silver_customers_exists PASSED                [ 88%]
+tests/test_silver.py::test_silver_orders_exists PASSED                   [ 94%]
+tests/test_silver.py::test_silver_products_exists PASSED                 [100%]
+
+============================== 17 passed in 4.56s ==============================

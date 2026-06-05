@@ -1,0 +1,13 @@
+data_lake/bronze
+├── customers
+│   ├── part-00000-60b98470-2daf-4960-90a3-044123d45972-c000.snappy.parquet
+│   └── _SUCCESS
+├── orders
+│   ├── part-00000-d285bea9-204e-44c6-b18c-728d57cbeb55-c000.snappy.parquet
+│   ├── part-00001-d285bea9-204e-44c6-b18c-728d57cbeb55-c000.snappy.parquet
+│   └── _SUCCESS
+└── products
+    ├── part-00000-52422172-5b02-48bb-acc4-1a83a88fac88-c000.snappy.parquet
+    └── _SUCCESS
+
+4 directories, 7 files

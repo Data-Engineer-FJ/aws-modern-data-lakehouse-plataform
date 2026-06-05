@@ -1,0 +1,12 @@
+data_lake/gold
+├── gold_customer_metrics
+│   ├── part-00000-c6239838-5cc5-4421-ba3d-b352f56615e9-c000.snappy.parquet
+│   └── _SUCCESS
+├── gold_product_metrics
+│   ├── part-00000-634e830a-199f-48aa-9271-7ae4eac881d1-c000.snappy.parquet
+│   └── _SUCCESS
+└── gold_sales_metrics
+    ├── part-00000-cd10500b-4626-4564-818d-061b9056592c-c000.snappy.parquet
+    └── _SUCCESS
+
+4 directories, 6 files
